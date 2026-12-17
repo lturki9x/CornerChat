@@ -1,0 +1,21 @@
+# Build output
+CornerChat.exe
+*.o
+linked
+imports.s
+layout.ld
+section.bin
+reader.inc
+chime.wav
+__pycache__/
+# Test binaries
+check
+count_test
+alpha_test
+popup_test
+nav_test
+extras_test
+harness.so
+# Your own settings and logs: never upload these
+CornerChat.ini
+CornerChat-events.log
