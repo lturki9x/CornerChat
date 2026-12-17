@@ -82,8 +82,8 @@ int main(void){
  captureIndex=7;keysDown[0x11]=1;keysDown[0x12]=1;captureKey(0x100,'X');assert(hotFail[7]);hotkeyName(7,name);
  captureIndex=0;captureKey(0x104,'K');assert(hotKey[0]=='K'&&hotMod[0]==3&&hotKey[5]=='K');
  assert(newerVersion("v1.1","1.0")&&!newerVersion("v1.0","1.0")&&newerVersion("1.10","1.9")&&!newerVersion("0.9","1.0")&&newerVersion("2","1.9"));
- {char rel[]="{\"tag_name\":\"v1.7\",\"name\":\"x\",\"assets\":[{\"name\":\"notes.txt\",\"browser_download_url\":\"https://github.com/a/b/n.txt\"},{\"name\":\"CornerChat.exe\",\"browser_download_url\":\"https://github.com/lturki9x/CornerChat/releases/download/v1.2/CornerChat.exe\"}]}";
-  char tag[32];W url[600];assert(readRelease(rel,tag,32,url,600)&&!strcmp(tag,"v1.7")&&url[0]=='h'&&url[8]=='g');
+ {char rel[]="{\"tag_name\":\"v9.9\",\"name\":\"x\",\"assets\":[{\"name\":\"notes.txt\",\"browser_download_url\":\"https://github.com/a/b/n.txt\"},{\"name\":\"CornerChat.exe\",\"browser_download_url\":\"https://github.com/lturki9x/CornerChat/releases/download/v1.2/CornerChat.exe\"}]}";
+  char tag[32];W url[600];assert(readRelease(rel,tag,32,url,600)&&!strcmp(tag,"v9.9")&&url[0]=='h'&&url[8]=='g');
   char same[]="{\"tag_name\":\"v1.0\",\"assets\":[{\"name\":\"CornerChat.exe\",\"browser_download_url\":\"https://x/y.exe\"}]}";assert(!readRelease(same,tag,32,url,600));
   char none[]="{\"message\":\"Not Found\"}";assert(!readRelease(none,tag,32,url,600));}
  {obsReady=1;obsSocket=(H)1;
