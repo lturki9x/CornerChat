@@ -1,8 +1,8 @@
 // Updates from GitHub Releases (github.com/lturki9x/CornerChat). At start and every 6 hours the program
 // asks for the latest release; when its tag (v1.2...) is newer than this build, an update button shows in the
 // side bar. Pressing it downloads the release's .exe next to the program, swaps the files and restarts.
-#define CORNERCHAT_VERSION "1.7"
-#define CORNERCHAT_VERSION_W L"1.7"
+#define CORNERCHAT_VERSION "1.8"
+#define CORNERCHAT_VERSION_W L"1.8"
 extern D GetModuleFileNameW(H,W*,D);
 extern B MoveFileExW(const W*,const W*,D),DeleteFileW(const W*),CreateProcessW(const W*,W*,H,H,B,D,H,const W*,void*,void*);
 enum {updateFound=0x8007,updateFailed=0x8008};
