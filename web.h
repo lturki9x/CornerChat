@@ -51,13 +51,13 @@ static I completed(Callback*c,int hr,H obj){
  if(hr<0||!obj){failWeb(s,tr(L"تعذّر تشغيل نافذة الشات",L"Could not run the chat window"));return 0;}
  s->ctrl=obj;CALL(obj,1);Rect r;GetClientRect(s->host,&r);CALL(obj,6,&r);CALL(obj,4,1);
  if((int)CALL(obj,25,&s->view)<0||!s->view){failWeb(s,tr(L"تعذّر فتح المتصفح",L"Could not open the browser"));return 0;}navigateWeb(s);return 0;}
- s->polling=0;if(s->active&&s->version==c->version){if(hr>=0)readResult(s,obj);else statusWeb(s,tr(L"تعذرت قراءة الشات · افصل وأعد الاتصال",L"Could not read chat · reconnect"));}return 0;}
+ s->polling=0;if(s->active&&s->version==c->version){if(hr>=0)readResult(s,obj);else statusWeb(s,tr(L"تعذرت قراءة الشات · افصل وأعد الاتصال",L"Could not read chat · reconnect"));}return 0;} /* Portable mode: when portable.txt is next to CornerChat.exe, the WebView2 data folder is kept next to it too. */ static int portableDir(W*out){extern D GetModuleFileNameW(H,W*,D);FindInfo data;int n=GetModuleFileNameW(0,out,1000);if(n<=0||n>=1000)return 0;while(n&&out[n-1]!=92)n--;if(!n)return 0;out[n-1]=0;W probe[1100]={0};addW(probe,out);addW(probe,L"\\portable.txt");H found=FindFirstFileW(probe,&data);if(found==(H)-1)return 0;FindClose(found);return 1;}
 static void initWeb(Slot*s){
  if(env){createView(s);return;}if(starting)return;if(!lib)lib=loadRuntime();
  typedef int (*Start)(int,int,const W*,H,Callback*);
  Start start=lib?(Start)GetProcAddress(lib,"CreateWebViewEnvironmentWithOptionsInternal"):0;
  if(!start){failWeb(s,tr(L"يلزم Microsoft Edge WebView2 x64",L"Microsoft Edge WebView2 x64 is required"));return;}
- W userdata[400];if(SHGetFolderPathW(0,28,0,0,userdata)<0){failWeb(s,tr(L"تعذّر فتح مجلد المتصفح",L"Could not open the browser folder"));return;}addW(userdata,L"\\CornerChat-WebView");
+ W userdata[1100];if(portableDir(userdata)){}else if(SHGetFolderPathW(0,28,0,0,userdata)<0){failWeb(s,tr(L"تعذّر فتح مجلد المتصفح",L"Could not open the browser folder"));return;}addW(userdata,L"\\CornerChat-WebView");
  environmentCallback=(Callback){vt,0,0,0};starting=1;if(start(1,0,userdata,0,&environmentCallback)<0){starting=0;failWeb(s,tr(L"تعذّر بدء WebView2",L"Could not start WebView2"));}}
 static void toggleWeb(Slot*s){
  if(s->active){closeWeb(s);statusWeb(s,tr(L"غير متصل",L"Not connected"));return;}
