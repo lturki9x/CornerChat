@@ -1,6 +1,6 @@
 // Updates from GitHub Releases (github.com/lturki9x/CornerChat). At start and every 6 hours the program
 // asks for the latest release; when its tag (v1.2...) is newer than this build, an update button shows in the
-// side bar. Pressing it downloads the release's .exe next to the program, swaps the files and restart7.
+// side bar. Pressing it downloads the release's .exe next to the program, swaps the files and restarts.
 #define CORNERCHAT_VERSION "1.7"
 #define CORNERCHAT_VERSION_W L"1.7"
 extern D GetModuleFileNameW(H,W*,D);
