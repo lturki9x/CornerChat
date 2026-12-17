@@ -1,0 +1,64 @@
+# Builds CornerChat.exe from this repository's code, runs the tests, and attaches the exe
+# and its SHA-256 hash to the release. Anyone can see every step in the Actions tab.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc binutils
+          pip install Pillow==13.0.0
+          gcc --version | head -1
+          ld --version | head -1
+
+      - name: Check the version matches the release tag
+        if: github.event_name == 'release'
+        run: |
+          inside="v$(sed -n 's/^#define CORNERCHAT_VERSION "\(.*\)"/\1/p' updater.h)"
+          echo "Release tag: ${{ github.event.release.tag_name }}   Version in updater.h: $inside"
+          if [ "$inside" != "${{ github.event.release.tag_name }}" ]; then
+            echo "::error::The release tag must be $inside (from CORNERCHAT_VERSION in updater.h). Otherwise the app keeps offering the same update."
+            exit 1
+          fi
+
+      - name: Build CornerChat.exe
+        run: python3 build.py
+
+      - name: Run tests
+        run: sh test.sh
+
+      - name: SHA-256 hash
+        run: sha256sum CornerChat.exe | tee SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CornerChat
+          path: |
+            CornerChat.exe
+            SHA256SUMS.txt
+
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" CornerChat.exe SHA256SUMS.txt --clobber
