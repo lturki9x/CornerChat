@@ -47,18 +47,26 @@ jobs:
       - name: Run tests
         run: sh test.sh
 
+      - name: Portable zip
+        run: |
+          mkdir -p portable
+          cp CornerChat.exe portable/
+          printf '%s\r\n' "Portable mode: keep this file next to CornerChat.exe." "CornerChat then keeps everything in this folder, including the Kick, TikTok and Twitch browser data." "Delete this file to go back to normal mode." > portable/portable.txt
+          (cd portable && zip -X ../CornerChat-Portable.zip CornerChat.exe portable.txt)
+
       - name: SHA-256 hash
-        run: sha256sum CornerChat.exe | tee SHA256SUMS.txt
+        run: sha256sum CornerChat.exe CornerChat-Portable.zip | tee SHA256SUMS.txt
 
       - uses: actions/upload-artifact@v4
         with:
           name: CornerChat
           path: |
             CornerChat.exe
+            CornerChat-Portable.zip
             SHA256SUMS.txt
 
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" CornerChat.exe SHA256SUMS.txt --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" CornerChat.exe CornerChat-Portable.zip SHA256SUMS.txt --clobber
